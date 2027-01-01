@@ -21,6 +21,7 @@
 
 import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
+import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
@@ -28,7 +29,7 @@ export const Window = GObject.registerClass({
 	GTypeName: 'salatWindow',
 	Template: 'resource:///io/github/adenlall/salatok-gtk/ui/window.ui',
 	Children: [
-	  'myPageSalats', 
+	  'myPageSalats',
 	  'methodcombobox', 'higherlatitudescombobox', 'formatcombobox', 'midnightcombobox','asrcombobox',
 	  'imsakadj', 'fajradj', 'duhradj', 'maghrebadj', 'ishaadj',
 	  'imsak_check','fajr_check','duhr_check','asr_check','maghreb_check','isha_check',
@@ -39,9 +40,10 @@ export const Window = GObject.registerClass({
 	  'search', 'searchcontainer',
 	  'timezone_check', 'timezone',
 	  'welcomeicon',
-	  'refreshbutton', 'stack1', 'mainstack', 'showchild', 'refresh', 'citycountry',
+	  'refresh', 'mainstack', 'showchild', 'citycountry',
+  'salatStack',
 	],
-}, class extends Gtk.ApplicationWindow {
+}, class extends Adw.ApplicationWindow {
 
 
     constructor(params) {
@@ -88,49 +90,42 @@ export const Window = GObject.registerClass({
         } else if (hh >= 5 && hh < 8 ) {
         	icon = "weather-fog";
 		} else {
-        	icon = "weather-clear";
+			icon = "weather-clear";
 		}
 		return icon;
-    }
-
-
-	vfunc_close_request() {
-		super.vfunc_close_request();
-		this.run_dispose();
 	}
-	
-	
-  _about(){
 
-        let aboutDialog = new Gtk.AboutDialog({
-            program_name: "Salatok App",
-        	artists: ['adenlall <adenlall@proton.me>'],
-            authors: ['adenlall <adenlall@proton.me>'],
+
+
+  _about(){
+        if (this.aboutdialog) {
+            this.aboutdialog.present(this);
+            return;
+        }
+        this.aboutdialog = new Adw.AboutDialog({
+            application_name: "Salatok App",
+            developers: ['adenlall <adenlall@proton.me>'],
             comments: "get muslims pray times and Quran reader",
             copyright: 'Copyright 2023 adenlall, <lalladen@naver.com>',
             license_type: Gtk.License.GPL_3_0,
 
             version: pkg.version,
-            logo_icon_name: pkg.name,
+            application_icon: pkg.name,
 
             website: 'http://salatok.vercel.app/',
-            website_label: 'salatok website',
-            wrap_license: true,
-            modal: true,
-            transient_for: this,
         });
-        aboutDialog.show();
+        this.aboutdialog.connect('closed', () => { this.aboutdialog = null; });
+        this.aboutdialog.present(this);
   }
 
   _setsalatpage(){
-    this.mainstack.set_visible_child_full("salat", Gtk.StackTransitionType.NONE);
+    this.mainstack.set_visible_child_name("salat");
   }
   _setquranpage(){
-    this.mainstack.set_visible_child_full("quran", Gtk.StackTransitionType.NONE);
+    this.mainstack.set_visible_child_name("quran");
   }
   _setsettingpage(){
-    this.mainstack.set_visible_child_full("setting", Gtk.StackTransitionType.NONE);
+    this.mainstack.set_visible_child_name("setting");
   }
 
 });
-

@@ -20,6 +20,7 @@
  */
 
 import Gtk from 'gi://Gtk';
+import Adw from 'gi://Adw';
 import GObject from 'gi://GObject';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
@@ -36,7 +37,7 @@ import './quran/widgets/main.js';
 
 export const salatApp = GObject.registerClass({
 	GTypeName: 'salatApp'
-}, class extends Gtk.Application {
+}, class extends Adw.Application {
   
   window;
   setting = new Setting();
@@ -50,12 +51,10 @@ export const salatApp = GObject.registerClass({
 	vfunc_activate() {
     this.window = new Window({ application: this });
     if (this.setting.getSetting("firsttime")) {
-    	this.window.mainstack.set_visible_child_full("setting", Gtk.StackTransitionType.NONE);
+    this.window.mainstack.set_visible_child_name("setting");
   		this.setting.setSetting(false,"firsttime")
   	}
-    this.window.stack1.set_visible_child_full(this.setting.getSetting("showchild") === 1 ? "salatsday" : "next", Gtk.StackTransitionType.NONE);
-	  this.window.stack1.set_transition_type(Gtk.StackTransitionType.SLIDE_UP_DOWN);
-	  this.window.mainstack.set_transition_type(Gtk.StackTransitionType.SLIDE_LEFT_RIGHT);
+    this.window.salatStack.set_visible_child_name(this.setting.getSetting("showchild") === 1 ? "salatsday" : "next");
 		let core = new Core();
 	  this.window.myPageSalats.append(core.widget());
 		this.window.present();
@@ -153,7 +152,7 @@ export const salatApp = GObject.registerClass({
 	  this.window.showmidnight.connect("toggled", (check)=>{this.setting.setShowTime(check.get_active(),"midnight");this.updateCore();});
 	  
 	  this.window.showborder.set_active(this.setting.getSetting("showborder"));
-	  this.window.showborder.connect("toggled", (check)=>{this.setting.setSetting(check.get_active(),"showborder");this.updateCore();});
+	  this.window.showborder.connect('notify::active', () => { this.setting.setSetting(this.window.showborder.get_active(), "showborder"); this.updateCore(); });
 	  
 	   // hundel comboboxes
 	  this.window.showchild.set_active(this.setting.getSetting("showchild") === 1 ? 1 : 0);
@@ -162,7 +161,7 @@ export const salatApp = GObject.registerClass({
 	  this.window.nextsalat.label = this.setting.getSetting("next").name;
 	  this.window.nextcount.label = this.setting.getSetting("next").countdown;
 	  this.window.nexttime.label = this.setting.getSetting("next").time;
-	  this.window.refreshbutton.connect("clicked", ()=>{this.updateCore()});
+	  this.window.refresh.connect("clicked", ()=>{this.updateCore()});
 	  
 	}
 	

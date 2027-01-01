@@ -1,0 +1,642 @@
+using Gtk 4.0;
+using Adw 1;
+
+menu app-menu {
+  section {
+    item {
+      action: "win.setsalatpage";
+      label: _("_Salat");
+    }
+
+    item {
+      action: "win.setquranpage";
+      label: _("_Quran");
+    }
+
+    item {
+      action: "win.setsettingpage";
+      label: _("_Settings");
+    }
+  }
+
+  section {
+    item {
+      action: "win.about";
+      label: _("_About Salatokapp");
+    }
+  }
+}
+
+template $salatWindow: Adw.ApplicationWindow {
+  [titlebar]
+  Adw.HeaderBar {
+    title-widget: Adw.ViewSwitcherTitle {
+      stack: mainstack;
+    };
+
+    [start]
+    Button refresh {
+      icon-name: "view-refresh-symbolic";
+    }
+
+    [end]
+    MenuButton {
+      icon-name: "open-menu-symbolic";
+      menu-model: app-menu;
+    }
+  }
+
+  content: Adw.ViewStack mainstack {
+    hexpand: true;
+    vexpand: true;
+
+    Adw.ViewStackPage {
+      name: "salat";
+      title: _("salat");
+
+      child: Box {
+        vexpand: true;
+
+        StackSidebar {
+          width-request: 133;
+          stack: stack1;
+        }
+
+        Stack stack1 {
+          hexpand: true;
+          vexpand: true;
+
+          StackPage {
+            name: "next";
+            title: _("home");
+
+            child: Box {
+              halign: center;
+              valign: center;
+              hexpand: true;
+              vexpand: true;
+              orientation: vertical;
+
+              Image welcomeicon {
+                vexpand: true;
+                pixel-size: 205;
+                icon-name: "weather-clear";
+              }
+
+              Box {
+                vexpand: true;
+                halign: center;
+                valign: center;
+
+                Label {
+                  halign: center;
+                  valign: center;
+                  label: _("Next : ");
+
+                  styles [
+                    "label-15",
+                  ]
+                }
+
+                Label nextsalat {
+                  halign: center;
+                  valign: center;
+                  margin-bottom: 2;
+                  label: _("...");
+
+                  styles [
+                    "label-55",
+                    "extrabold",
+                  ]
+                }
+              }
+
+              Box {
+                vexpand: true;
+                halign: start;
+                hexpand: true;
+                spacing: 10;
+
+                Label {
+                  halign: start;
+                  hexpand: true;
+                  label: _("come In : ");
+
+                  styles [
+                    "label-15",
+                  ]
+                }
+
+                Label nextcount {
+                  halign: end;
+                  label: _("00 h 15 min");
+
+                  styles [
+                    "bold",
+                    "come",
+                    "label-15",
+                  ]
+                }
+
+                styles [
+                  "card-thin",
+                ]
+              }
+
+              Box {
+                vexpand: true;
+                halign: start;
+                hexpand: true;
+                spacing: 10;
+
+                Label {
+                  hexpand: true;
+                  halign: start;
+                  label: _("come at : ");
+
+                  styles [
+                    "label-15",
+                  ]
+                }
+
+                Label nexttime {
+                  halign: end;
+                  label: _("15:25");
+
+                  styles [
+                    "bold",
+                    "come",
+                    "label-15",
+                  ]
+                }
+
+                styles [
+                  "card-thin",
+                ]
+              }
+            };
+          }
+
+          StackPage {
+            name: "salatsday";
+            title: _("salats day");
+            icon-name: "gtk-fill";
+
+            child: Box myPageSalats {
+              halign: center;
+              valign: center;
+              hexpand: true;
+              vexpand: true;
+              orientation: vertical;
+            };
+          }
+
+          StackPage {
+            name: "settings";
+            title: _("settings");
+            icon-name: "gtk-fill";
+
+            child: ScrolledWindow {
+              hscrollbar-policy: never;
+              hexpand: true;
+              vexpand: true;
+
+              Adw.Clamp {
+                maximum-size: 600;
+
+                Box {
+                  orientation: vertical;
+                  spacing: 6;
+                  margin-start: 12;
+                  margin-end: 12;
+                  margin-top: 12;
+                  margin-bottom: 12;
+
+                  Adw.PreferencesGroup {
+                    title: "Salat";
+
+                    Adw.ActionRow {
+                      title: "Show Elements";
+
+                      [suffix]
+                      MenuButton showelementsmenu {
+                        focusable: false;
+                        focus-on-click: false;
+                        label: "timing";
+
+                        popover: Popover {
+                          Box {
+                            spacing: 2;
+                            orientation: vertical;
+
+                            CheckButton showimsak {
+                              label: "Imsak";
+                            }
+
+                            CheckButton showfajr {
+                              label: "fajr";
+                            }
+
+                            CheckButton showsunrise {
+                              label: "sunrise";
+                            }
+
+                            CheckButton showduhr {
+                              label: "duhr";
+                            }
+
+                            CheckButton showasr {
+                              label: "asr";
+                            }
+
+                            CheckButton showmaghreb {
+                              label: "maghreb";
+                            }
+
+                            CheckButton showsunset {
+                              label: "sunset";
+                            }
+
+                            CheckButton showisha {
+                              label: "isha";
+                            }
+
+                            CheckButton showmidnight {
+                              label: "midnight";
+                            }
+                          }
+                        };
+                      }
+                    }
+
+                    Adw.SwitchRow showborder {
+                      title: "Show Colorful Border";
+                    }
+
+                    Adw.ActionRow {
+                      title: "Default Salat Page";
+
+                      [suffix]
+                      ComboBoxText showchild {
+                        items [
+                          next: "Home",
+                          salatsday: "Salats Day",
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            };
+          }
+        }
+      };
+    }
+
+    Adw.ViewStackPage {
+      name: "quran";
+      title: _("quran");
+
+      child: $QuranWidget {};
+    }
+
+    Adw.ViewStackPage {
+      name: "setting";
+      title: _("settings");
+
+      child: ScrolledWindow {
+        hscrollbar-policy: never;
+        min-content-height: 200;
+        hexpand: true;
+        vexpand: true;
+
+        Adw.Clamp {
+          maximum-size: 640;
+
+          Box {
+            orientation: vertical;
+            spacing: 12;
+            margin-start: 12;
+            margin-end: 12;
+            margin-top: 12;
+            margin-bottom: 12;
+
+            Adw.PreferencesGroup {
+              title: "Location";
+
+              Adw.ActionRow {
+                title: "Search location";
+                subtitle: "search for address by nomination api";
+
+                [suffix]
+                SearchEntry search {
+                  placeholder-text: "Search location…";
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Search results";
+
+                [suffix]
+                Frame {
+                  Box searchcontainer {
+                    vexpand: true;
+                    hexpand: true;
+                  }
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Longitude";
+
+                [suffix]
+                SpinButton long {
+                  valign: center;
+                  digits: 6;
+
+                  adjustment: Adjustment {
+                    upper: 180;
+                    lower: -180;
+                    value: -80;
+                    step-increment: 1;
+                    page-increment: 10;
+                  };
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Latitude";
+                subtitle: "recommended to set latitude method in settings if you living in north of earth";
+
+                [suffix]
+                SpinButton lat {
+                  valign: center;
+                  digits: 6;
+
+                  adjustment: Adjustment {
+                    upper: 90;
+                    lower: -95;
+                    value: 20;
+                    step-increment: 1;
+                    page-increment: 10;
+                  };
+                }
+              }
+
+              Adw.ActionRow {
+                title: "City-Country selected :";
+
+                [suffix]
+                Label citycountry {
+                  label: _("...");
+                  ellipsize: end;
+                  width-request: 180;
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Custom Time Zone";
+                subtitle: "recommended if you're not using your real location";
+
+                [suffix]
+                Box {
+                  spacing: 10;
+
+                  Switch timezone_check {
+                    valign: center;
+                  }
+
+                  SpinButton timezone {
+                    valign: center;
+
+                    adjustment: Adjustment {
+                      upper: 24;
+                      lower: -24;
+                      value: 0;
+                      step-increment: 1;
+                      page-increment: 3;
+                    };
+                  }
+                }
+              }
+            }
+
+            Adw.PreferencesGroup {
+              title: "Settings";
+
+              Adw.ActionRow {
+                title: "Method";
+
+                [suffix]
+                ComboBoxText methodcombobox {
+                  items [
+                    MWL: "Muslim World League",
+                    ISNA: "Islamic Society of North America (ISNA)",
+                    Egypt: "Egyptian General Authority of Survey",
+                    Makkah: "Umm Al-Qura University, Makkah",
+                    Karachi: "University of Islamic Sciences, Karachi",
+                    Tehran: "Institute of Geophysics, University of Tehran",
+                    Jafari: "Shia Ithna-Ashari, Leva Institute, Qum",
+                  ]
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Time Format";
+
+                [suffix]
+                ComboBoxText formatcombobox {
+                  items [
+                    24 h: "24h (22:00)",
+                  ]
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Midnight Method";
+
+                [suffix]
+                ComboBoxText midnightcombobox {
+                  items [
+                    Standard: "Standard",
+                    Jafari: "Jafari",
+                  ]
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Higher Latitudes Method";
+
+                [suffix]
+                ComboBoxText higherlatitudescombobox {
+                  items [
+                    NightMiddle: "The middle of the night",
+                    AngleBased: "The angle-based",
+                    OneSeventh: "1/7th of the night",
+                    None: "None",
+                  ]
+                }
+              }
+            }
+
+            Adw.PreferencesGroup {
+              title: "Adjusting";
+              description: "you should know what you're doing";
+
+              Adw.ActionRow {
+                title: "Imsak";
+                subtitle: "twilight angle";
+
+                [suffix]
+                Box {
+                  spacing: 10;
+
+                  Switch imsak_check {
+                    valign: center;
+                  }
+
+                  SpinButton imsakadj {
+                    valign: center;
+
+                    adjustment: Adjustment {
+                      upper: 20;
+                      lower: 15;
+                      value: 18;
+                      step-increment: 1;
+                      page-increment: 2;
+                    };
+                  }
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Fajr";
+                subtitle: "twilight angle";
+
+                [suffix]
+                Box {
+                  spacing: 10;
+
+                  Switch fajr_check {
+                    valign: center;
+                  }
+
+                  SpinButton fajradj {
+                    valign: center;
+
+                    adjustment: Adjustment {
+                      upper: 18;
+                      lower: -15;
+                      value: 15;
+                      step-increment: 1;
+                      page-increment: 2;
+                    };
+                  }
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Duhr";
+                subtitle: "minutes after mid-day";
+
+                [suffix]
+                Box {
+                  spacing: 10;
+
+                  Switch duhr_check {
+                    valign: center;
+                  }
+
+                  SpinButton duhradj {
+                    valign: center;
+
+                    adjustment: Adjustment {
+                      upper: 10;
+                      lower: 0;
+                      value: 0;
+                      step-increment: 1;
+                      page-increment: 3;
+                    };
+                  }
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Asr";
+                subtitle: "juristic method";
+
+                [suffix]
+                Box {
+                  spacing: 17;
+
+                  Switch asr_check {
+                    valign: center;
+                  }
+
+                  ComboBoxText asrcombobox {
+                    items [
+                      Standard: "Standard",
+                      Hanafi: "Hanafi",
+                    ]
+                  }
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Maghreb";
+                subtitle: "twilight angle";
+
+                [suffix]
+                Box {
+                  spacing: 10;
+
+                  Switch maghreb_check {
+                    valign: center;
+                  }
+
+                  SpinButton maghrebadj {
+                    valign: center;
+
+                    adjustment: Adjustment {
+                      upper: 10;
+                      lower: 0;
+                      value: 4;
+                      step-increment: 1;
+                      page-increment: 3;
+                    };
+                  }
+                }
+              }
+
+              Adw.ActionRow {
+                title: "Isha";
+                subtitle: "twilight angle";
+
+                [suffix]
+                Box {
+                  spacing: 10;
+
+                  Switch isha_check {
+                    valign: center;
+                  }
+
+                  SpinButton ishaadj {
+                    valign: center;
+
+                    adjustment: Adjustment {
+                      upper: 18;
+                      lower: 15;
+                      value: 18;
+                      step-increment: 1;
+                      page-increment: 3;
+                    };
+                  }
+                }
+              }
+            }
+          }
+        }
+      };
+    }
+  };
+}

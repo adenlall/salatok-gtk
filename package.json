@@ -1,7 +1,7 @@
 {
   "name": "salatok",
   "version": "1.5.0",
-  "main": "src/main.ts",
+  "main": "src/main.js",
   "repository": "git@github.com:adenlall/salatok-gtk.git",
   "contributors": [
     "adenlall <adenlall@proton.me>"

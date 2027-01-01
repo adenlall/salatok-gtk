@@ -2,7 +2,6 @@ import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import { Data } from './../utils/data.js';
 import { Setting } from './../utils/setting.js';
-import { QuranData } from './../quran/metadata.js';
 
 export class Store {
 
@@ -13,36 +12,48 @@ export class Store {
     const newv = JSON.parse(fc).app.version;
 
     let ff = Gio.File.new_for_path(GLib.build_filenamev([GLib.get_user_config_dir(), "meta", "user.json"]));
+    let fullReset = false;
+    let forceReset = false;
+
     if (!ff.query_exists(null)) {
       print("FILE `user.json` NOT FOUND !");
       print("TRYING RESET");
-      this.reset(newv);
-    }
-    let update = false;
-    let s = new Setting();
-    try {
-      const curv = s.getSetting("appversion");
-      const force = s.getSetting("reset");
-      if (curv !== newv || force) {
-        update = true;
+      fullReset = true;
+    } else {
+      try {
+        const s = new Setting();
+        const curv = s.getSetting("appversion");
+        forceReset = s.getSetting("reset") === true;
+        if (curv !== newv) {
+          // Version changed: re-sync the bundled data (Quran, fonts),
+          // but keep the user's configuration intact.
+          if (!forceReset) {
+            print("VERSION UPDATE : RE-SYNCING DATA, KEEPING USER CONFIG");
+            this.#syncData();
+            s.setSetting(newv, "appversion");
+          }
+        }
+      } catch (err) {
+        console.error('error try catch startchecks');
+        console.error(err);
+        // Unreadable/corrupt user.json: fall back to a full reset
+        fullReset = true;
       }
-    } catch (err) {
-      console.error('error try catch startchecks');
-      console.error(err);
-      update = true;
     }
-    if (update) {
+
+    if (fullReset || forceReset) {
       print("UPDATE");
       this.reset(newv);
+      if (forceReset) {
+        // Disarm the flag so the reset runs only once
+        new Setting().setSetting(false, "reset");
+      }
     }
   }
   reset(newversion) {
     print('SETUP');
     print('NEW VERSION INSTALLED : ', newversion);
-    this.#cleanDir("fonts");
-    this.#cleanDir("quran");
-    this.#installQuran();
-    this.#installFonts();
+    this.#syncData();
     let data = new Data();
     this.write("user.json", "meta", {
       config: data.config,
@@ -53,6 +64,12 @@ export class Store {
     });
     let st = new Setting();
     st.setSetting(newversion, "appversion");
+  }
+  #syncData() {
+    this.#cleanDir("fonts");
+    this.#cleanDir("quran");
+    this.#installQuran();
+    this.#installFonts();
   }
 
 
