@@ -1,10 +1,10 @@
 {
     "id" : "io.github.adenlall.salatok-gtk",
-    "runtime" : "org.gnome.Platform",
-    "runtime-version" : "46",
+    "runtime" : "org.gnome.Sdk",
+    "runtime-version" : "51",
     "sdk" : "org.gnome.Sdk",
     "sdk-extensions" : [
-        "org.freedesktop.Sdk.Extension.node18",
+        "org.freedesktop.Sdk.Extension.node22",
         "org.freedesktop.Sdk.Extension.typescript"
     ],
     "command" : "io.github.adenlall.salatok-gtk",
@@ -16,18 +16,23 @@
         "--socket=wayland",
         "--socket=pulseaudio"
     ],
-    "modules": [
+    "modules" : [
         {
-            "name": "salatok",
-            "builddir": true,
-            "buildsystem": "meson",
-            "sources": [
+            "name" : "salatok",
+            "buildsystem" : "meson",
+            "sources" : [
                 {
-                    "type": "git",
-                    "url": "https://github.com/adenlall/salatok-gtk.git",
-                    "commit": "fdc79c3a64f15005d6dca8bf9406c917a5cfa504"
+                    "type" : "git",
+                    "url" : "https://github.com/adenlall/salatok-gtk.git",
+                    "commit" : "fdc79c3a64f15005d6dca8bf9406c917a5cfa504"
                 }
+            ],
+            "config-opts" : [
+                "--libdir=lib"
             ]
         }
-    ]
+    ],
+    "build-options" : {
+        "env" : {        }
+    }
 }
