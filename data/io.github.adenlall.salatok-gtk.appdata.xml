@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2024 adenlall <adenlall@proton.me> -->
+<!-- Copyright 2027 adenlall <adenlall@proton.me> -->
 <component type="desktop">
 
   <id>@APP_ID@</id>
@@ -63,11 +63,36 @@
   <launchable type="desktop-id">@APP_ID@.desktop</launchable>
   <url type="homepage">https://github.com/adenlall/salatok-gtk</url>
   <url type="bugtracker">https://github.com/adenlall/salatok-gtk/issues</url>
-  <url type="contribute">https://github.com/adenlall/salatok-gtk/pulls</url>
+  <url type="vcs-browser">https://github.com/adenlall/salatok-gtk</url>
   <url type="contact">https://github.com/adenlall/issues</url>
   <url type="donation">https://liberapay.com/adenlall</url>
 
   <releases>
+    <release date="2027-01-01" type="stable" urgency="high" version="1.6.0">
+      <url type="details">https://github.com/adenlall/salatok-gtk/releases/tag/v1.6.0</url>
+      <description>
+        <p>
+          Update all Runtimes and Dependencies
+        </p>
+        <ul>
+          <li>
+            Migrate to Libadwaita.
+          </li>
+          <li>
+            Update to GNOME runtime 51.
+          </li>
+          <li>
+            Update to Node runtime 22.
+          </li>
+          <li>
+            Update All dependencies.
+          </li>
+          <li>
+            Small UI fixes
+          </li>
+        </ul>
+      </description>
+    </release>
     <release date="2024-04-16" type="stable" urgency="critical" version="1.4.16">
       <url type="details">https://github.com/adenlall/salatok-gtk/releases/tag/v1.4.16</url>
       <description>
@@ -132,47 +157,21 @@
     </release>
   </releases>
 
-
-  <custom>
-    <value key="Purism::form_factor">workstation</value>
-  </custom>
-
-
   <screenshots>
     <screenshot type="default">
-      <image>https://adenlall.vercel.app/salatok-gtk/1.png</image>
+      <image>https://i.imgur.com/Z044VKQ.png</image>
       <caption>default home screen</caption>
     </screenshot>
     <screenshot>
-      <image>https://adenlall.vercel.app/salatok-gtk/2.png</image>
+      <image>https://i.imgur.com/vAsXTtr.png</image>
       <caption>all day salats times screen</caption>
     </screenshot>
     <screenshot>
-      <image>https://adenlall.vercel.app/salatok-gtk/3.png</image>
-      <caption>salats screen UI tweaks</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://adenlall.vercel.app/salatok-gtk/4.png</image>
+      <image>https://i.imgur.com/bYi0wDk.png</image>
       <caption>Quran reader default screen</caption>
     </screenshot>
     <screenshot>
-      <image>https://adenlall.vercel.app/salatok-gtk/5.png</image>
-      <caption>Quran reader with English</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://adenlall.vercel.app/salatok-gtk/6.png</image>
-      <caption>Quran reader with Korean</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://adenlall.vercel.app/salatok-gtk/7.png</image>
-      <caption>Quran reader with Russian</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://adenlall.vercel.app/salatok-gtk/9.png</image>
-      <caption>Quran player with many reciters</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://adenlall.vercel.app/salatok-gtk/10.png</image>
+      <image>https://i.imgur.com/IYB20Op.png</image>
       <caption>Settings screen</caption>
     </screenshot>
   </screenshots>
